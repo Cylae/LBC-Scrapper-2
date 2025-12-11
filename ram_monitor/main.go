@@ -56,7 +56,7 @@ var UserAgents = []string{
 }
 
 func main() {
-	// Go 1.20+ automatically seeds global math/rand
+	// Go 1.20+ automatically seeds global math/rand, so no need for rand.Seed()
 
 	fmt.Println("========================================")
 	fmt.Println("      RAM Monitor - Crucial Ballistix   ")
@@ -253,21 +253,20 @@ func containsKeywords(title string) bool {
 }
 
 func parsePrice(priceStr string) (float64, string) {
-	// eBay prices often look like "145,00 EUR", "EUR 145.00" or ranges
+	// eBay prices often look like "145,00 EUR", "EUR 145.00" or ranges like "EUR 145.00 to EUR 160.00"
+	// The regex logic below naturally picks the first number found, effectively handling ranges by taking the lower bound.
 
-	// Handle ranges: "EUR 20.00 to EUR 30.00" -> Take lower
-	// (regex below will naturally pick the first number found)
-
-	// Regex to find the first valid number
-	// Matches: 123,45 or 123.45
-	re := regexp.MustCompile(`[0-9]+[.,][0-9]+`)
+	// Regex to find the first valid number.
+	// Matches: "123", "123,45", "123.45"
+	// We use `[0-9]+` followed optionally by `[.,]` and more digits.
+	re := regexp.MustCompile(`[0-9]+([.,][0-9]+)?`)
 	match := re.FindString(priceStr)
 
 	if match == "" {
 		return 0, ""
 	}
 
-	// Normalize decimal separator
+	// Normalize decimal separator (replace comma with dot)
 	normalized := strings.Replace(match, ",", ".", -1)
 	val, err := strconv.ParseFloat(normalized, 64)
 	if err != nil {

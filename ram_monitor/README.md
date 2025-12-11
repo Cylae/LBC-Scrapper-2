@@ -22,6 +22,14 @@ This tool is a **Web Scraper**. It simulates a human user browsing eBay.
     - Changes its "User-Agent" (identity card of the browser) randomly.
     - Mimics standard browser headers (Accept-Language, Referer, etc.).
 
+### Technical Architecture
+- **Language:** Go (Golang) - chosen for its speed, concurrency support, and ability to compile into a single, static binary (no dependencies like Python's pip).
+- **Libraries:**
+    - `net/http`: For sending web requests.
+    - `github.com/PuerkitoBio/goquery`: A jQuery-like library for parsing HTML.
+    - `encoding/csv`: For data persistence.
+- **Stealth Strategy:** The scraper sets a `Referer` to Google to look like organic traffic and rotates common User-Agent strings to appear as different devices.
+
 ### How to Run (User Guide)
 1.  **Download:** Get the `ram_monitor.exe` file.
 2.  **Run:** Double-click the file. A black console window will appear.
@@ -61,6 +69,14 @@ Cet outil est un **Web Scraper** (gratoteur de web). Il simule un utilisateur hu
     - Attend un temps aléatoire (45 à 120 secondes) entre chaque vérification.
     - Change son "User-Agent" (la carte d'identité du navigateur) aléatoirement.
     - Imite les en-têtes standards d'un navigateur (Langue acceptée, Référant, etc.).
+
+### Architecture Technique
+- **Langage :** Go (Golang) - choisi pour sa rapidité et sa capacité à créer un exécutable unique (pas besoin d'installer Python ou des bibliothèques externes).
+- **Bibliothèques :**
+    - `net/http` : Pour les requêtes web.
+    - `goquery` : Pour analyser le HTML comme avec jQuery.
+    - `encoding/csv` : Pour sauvegarder les données.
+- **Stratégie de Discrétion :** Le script prétend venir de Google (via l'en-tête `Referer`) et change d'identité (User-Agent) à chaque fois pour ressembler à un trafic naturel.
 
 ### Comment l'utiliser (Guide Utilisateur)
 1.  **Téléchargement :** Récupérez le fichier `ram_monitor.exe`.
