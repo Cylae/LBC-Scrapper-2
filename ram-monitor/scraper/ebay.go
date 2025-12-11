@@ -28,6 +28,9 @@ var userAgents = []string{
 	"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0",
 }
 
+// Pre-compile regex for performance
+var priceRegex = regexp.MustCompile(`[0-9]+[.,]?[0-9]*`)
+
 func getRandomUserAgent() string {
 	return userAgents[rand.Intn(len(userAgents))]
 }
@@ -120,9 +123,8 @@ func ScrapeEbay(targetKeywords []string, maxPrice float64) ([]model.Offer, error
 }
 
 func parsePrice(priceStr string) (float64, error) {
-	// Regex to find number
-	re := regexp.MustCompile(`[0-9]+[.,]?[0-9]*`)
-	match := re.FindString(priceStr)
+	// Regex to find number (using pre-compiled regex)
+	match := priceRegex.FindString(priceStr)
 	if match == "" {
 		return 0, fmt.Errorf("no number found")
 	}
